@@ -41,6 +41,9 @@ Necromancer examines a dead JavaScript repo on GitHub, writes its death certific
    - `RESURRECTION.md`.
 
    Open the folder in Kiro and run the tasks.
+5. **README badge.** `GET /api/badge?repo=owner/name` returns a live SVG badge. The certificate has a **Copy badge** button for the Markdown. Kiro built this feature from its own spec; see `.kiro/specs/tombstone-badge/`.
+
+   [![Necromancer](https://6bg7wuhhwqhu5friajmvw7sapu0kdpze.lambda-url.us-east-1.on.aws/api/badge?repo=request/request)](https://6bg7wuhhwqhu5friajmvw7sapu0kdpze.lambda-url.us-east-1.on.aws/autopsy/request/request)
 
 The result is deterministic: the same input gives the same answer every time. There is no AI at runtime, and every number comes from public data.
 
@@ -99,7 +102,12 @@ This deploys one Lambda Function URL that serves both the SPA and `/api`. `infra
 
 ## Built with Kiro
 
-See [docs/KIRO.md](docs/KIRO.md) for how Kiro was used and what was written by hand. The build log is [docs/build-log.md](docs/build-log.md).
+The core was written by hand before Kiro was installed. Kiro then:
+- generated three steering docs;
+- created the repo's three hooks: property tests on save, a spec-traceability check after each task, and a pre-write secret guard;
+- built the **tombstone badge** feature end to end from its own spec (`.kiro/specs/tombstone-badge/`): requirements, then design, then tasks, run in Autopilot.
+
+See [docs/KIRO.md](docs/KIRO.md) for exactly what Kiro did and what was written by hand. The build log is [docs/build-log.md](docs/build-log.md).
 
 ## License
 

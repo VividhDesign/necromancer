@@ -31,6 +31,7 @@ Most open-source projects don't crash. They just stop. Their Node version reache
   - a steering file with the resurrection rules;
   - a hook that runs the build and tests after each task;
   - a GitHub Actions workflow when the old CI is dead.
+- **README badge.** `/api/badge?repo=owner/name` returns a live "necromancer | Zombie 74" badge, and the certificate has a "Copy badge" button for maintainers. Kiro built this feature from its own spec.
 - **Deterministic.** Same input, same answer, every time. No AI at runtime.
 
 ## How we built it
@@ -44,7 +45,13 @@ Most open-source projects don't crash. They just stop. Their Node version reache
 - Source clients for GitHub, npm and OSV. They use timeouts, a retry, a concurrency limit, a host allow-list and typed errors.
 - One AWS Lambda Function URL that serves the API and the React app, with a strict Content Security Policy.
 - Property-based tests with fast-check. Six properties cover determinism under shuffled input, score bounds and monotonicity, byte-for-byte `package.json` round-trips, no downgrades with full coverage, and OSV range evaluation against a literal oracle of the OSV spec.
-- Kiro: see the "Built with Kiro" section in `docs/KIRO.md`. **[EDIT after the Kiro session: what Kiro did, honestly.]**
+- **Kiro.** The core was hand-written before Kiro was installed, so in this repo Kiro built what came after it:
+  - **Generate Steering Docs** wrote `product.md`, `tech.md` and `structure.md`, which sit next to five hand-written steering files.
+  - **Three hooks**, each created from one sentence:
+    - property tests whenever a core file is saved;
+    - a spec-traceability check after every spec task;
+    - a pre-write secret guard.
+  - **One full feature from a spec: the tombstone badge.** Kiro's Spec agent wrote EARS requirements, a design and traced tasks. It then ran 7 task groups in Autopilot, about 27 minutes, with the hooks enabled. The result: a pure SVG renderer, 26 unit tests, 2 fast-check properties, a new API route that never breaks a README image, and a "Copy badge" button. All of it was committed unchanged. Details and the credit count are in `docs/KIRO.md` and `docs/build-log.md`.
 
 ## Challenges we ran into
 
