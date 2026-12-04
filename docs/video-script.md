@@ -19,3 +19,9 @@ End card: **Necromancer** · the live URL · "MIT · Kiroween 2026".
 - Total under 2:50. If it runs long, cut part 4 first (drop the quarantine sentence).
 - No music, no browser bars, no desktop, no email or real name on screen.
 - Only real footage. Don't say Necromancer itself was built by Kiro unless the Kiro session really happened; then say only what Kiro did (see `docs/KIRO.md`).
+
+## Building the video
+1. Record the voice: read parts 1–6 above in one take, about 2 seconds of silence between parts. Save it as `demo/raw/voice.m4a` (QuickTime or Voice Memos is fine).
+2. Footage (already recorded; re-record only if the site changed): `node demo/record.mjs`
+3. Cards (already rendered to `demo/out/`): open `demo/title.html` and `demo/endcard.html` in headless Chrome at 1920x1080.
+4. Assemble: `node demo/assemble.mjs` → `demo/out/necromancer.mp4`. It prints each part's length and any speed-up or cut. If it says it found too few pauses, re-record with longer pauses.
