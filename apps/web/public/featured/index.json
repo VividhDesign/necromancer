@@ -1,0 +1,50 @@
+[
+  {
+    "repo": "request/request",
+    "score": 74,
+    "label": "Zombie",
+    "causeOfDeath": "Acute poisoning: 8 known vulnerabilities (1 critical, 1 high)",
+    "generatedAt": "2026-12-04T17:22:36.610Z",
+    "note": "The HTTP client a generation of Node apps was built on; deprecated by its maintainers in 2020."
+  },
+  {
+    "repo": "sass/node-sass",
+    "score": 55,
+    "label": "Undead",
+    "causeOfDeath": "Organ failure: 3 deprecated dependencies (eslint, glob)",
+    "generatedAt": "2026-12-04T17:22:36.610Z",
+    "note": "The libsass binding, deprecated in favour of Dart Sass."
+  },
+  {
+    "repo": "palantir/tslint",
+    "score": 69,
+    "label": "Zombie",
+    "causeOfDeath": "Neglect: no commit for 5.7 years",
+    "generatedAt": "2026-12-04T17:22:36.610Z",
+    "note": "The TypeScript linter, retired in favour of typescript-eslint."
+  },
+  {
+    "repo": "angular/angular.js",
+    "score": 84,
+    "label": "Dead as a doornail",
+    "causeOfDeath": "Acute poisoning: 20 known vulnerabilities (1 critical, 5 high)",
+    "generatedAt": "2026-12-04T17:22:36.610Z",
+    "note": "AngularJS, end of support January 2022."
+  },
+  {
+    "repo": "moment/moment",
+    "score": 13,
+    "label": "Alive",
+    "causeOfDeath": "Still breathing",
+    "generatedAt": "2026-12-04T17:22:36.610Z",
+    "note": "In maintenance mode by its maintainers' own choice."
+  },
+  {
+    "repo": "bower/bower",
+    "score": 71,
+    "label": "Zombie",
+    "causeOfDeath": "Acute poisoning: 8 known vulnerabilities (0 critical, 5 high)",
+    "generatedAt": "2026-12-04T17:22:36.610Z",
+    "note": "The front-end package manager that npm replaced."
+  }
+]

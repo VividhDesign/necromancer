@@ -5,5 +5,5 @@
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
-  "dependencies": { "@necro/core": "*" }
+  "dependencies": { "@necro/core": "*", "semver": "^7.8.6" }
 }
