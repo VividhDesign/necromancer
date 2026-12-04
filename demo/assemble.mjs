@@ -1,9 +1,12 @@
 // Builds the video from the user's voice and the recorded clips (docs/video-script.md).
 //   node demo/assemble.mjs [voice file]  → demo/out/necromancer.mp4
 // The voice is one file with six parts separated by ~2 s pauses. Each part gets its picture:
-//   1 title card · 2 home · 3 certificate · 4 plan · 5 spec · 6 sandbox, then the end card.
-// A clip longer than its part is sped up (at most 1.6x) and then trimmed; a shorter one holds its last frame.
+//   1 title card · 2 home · 3 certificate · 4 plan · 5 spec · 6 Kiro (or the sandbox), then the end card.
+// A clip longer than its part is sped up (at most 1.6x; the Kiro screen recording up to 12x as a timelapse)
+// and then trimmed; a shorter one holds its last frame.
 // Needs: ffmpeg/ffprobe, demo/raw/*.webm (node demo/record.mjs), demo/out/title.png and endcard.png.
+// Optional: demo/raw/kiro.mp4, a cropped 1920x1080 screen recording of Kiro running the tombstone-badge tasks
+// (gitignored; no name or path on screen). Without it part 6 uses the sandbox clip.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -44,16 +47,19 @@ const still = (png, seconds, out) => {
 // fit a recorded clip (minus its white first frames) to `d` seconds.
 // keepEnd: the clip's payoff is its last frames (a certificate appearing), so any leftover is cut from the start
 const SKIP = 0.7, MAX_SPEED = 1.6, XF = 0.4;
-const fit = (name, d, out, { keepEnd = false } = {}) => {
+const fit = (name, d, out, { keepEnd = false, maxSpeed = MAX_SPEED } = {}) => {
   let src = TMP + name + '.mp4';
-  ff('-ss', String(SKIP), '-i', RAW + name + '.webm', ...V, '-an', src);
+  const mp4 = RAW + name + '.mp4'; // a ready-made recording: no white first frames to skip
+  const skip = existsSync(mp4) ? 0 : SKIP;
+  if (skip) ff('-ss', String(skip), '-i', RAW + name + '.webm', ...V, '-an', src);
+  else ff('-i', mp4, ...V, '-an', src);
   let s = dur(src);
   // still too long at full speed: first cut from the span record.mjs marked as skippable, with a crossfade
   const marksFile = RAW + name + '.json';
   const m = existsSync(marksFile) ? JSON.parse(readFileSync(marksFile, 'utf8')) : {};
-  const excess = s - d * MAX_SPEED;
+  const excess = s - d * maxSpeed;
   if (excess > 0.2 && m.cutFrom != null && m.cutTo != null) {
-    const from = m.cutFrom - SKIP, span = m.cutTo - m.cutFrom;
+    const from = m.cutFrom - skip, span = m.cutTo - m.cutFrom;
     const r = Math.min(excess, span - XF);
     if (r > 0.2) {
       const x = from + (span - r) / 2; // remove [x, x + r], keep both ends of the span
@@ -67,7 +73,7 @@ const fit = (name, d, out, { keepEnd = false } = {}) => {
       src = cut; s = dur(src);
     }
   }
-  const speed = Math.min(MAX_SPEED, Math.max(1, s / d));
+  const speed = Math.min(maxSpeed, Math.max(1, s / d));
   const over = Math.max(0, s - d * speed); // source seconds that still don't fit
   const head = keepEnd ? over : 0;
   const pad = Math.max(0, d - s / speed) + 0.1;
@@ -78,7 +84,8 @@ const fit = (name, d, out, { keepEnd = false } = {}) => {
   return out;
 };
 
-// part 6: sandbox for its first sentence, then the end card for "Necromancer. Every repo dies. Some come back."
+// part 6: Kiro (or the sandbox) for its first sentences, then the end card for "Necromancer. Every repo dies. Some come back."
+const kiro = existsSync(RAW + 'kiro.mp4');
 const endPart = Math.min(4.5, parts[5] * 0.45);
 const pics = [
   still(OUT + 'title.png', parts[0], TMP + 'p1.mp4'),
@@ -86,7 +93,8 @@ const pics = [
   fit('certificate', parts[2], TMP + 'p3.mp4'),
   fit('plan', parts[3], TMP + 'p4.mp4'),
   fit('spec', parts[4], TMP + 'p5.mp4'),
-  fit('sandbox', parts[5] - endPart, TMP + 'p6.mp4', { keepEnd: true }),
+  kiro ? fit('kiro', parts[5] - endPart, TMP + 'p6.mp4', { keepEnd: true, maxSpeed: 12 })
+    : fit('sandbox', parts[5] - endPart, TMP + 'p6.mp4', { keepEnd: true }),
   still(OUT + 'endcard.png', endPart + END_HOLD, TMP + 'p7.mp4'),
 ];
 
