@@ -26,3 +26,4 @@
 02:08 IST | user | Uploaded the video to YouTube (public) and submitted Necromancer on Devpost: https://devpost.com/software/necromancer-yz8ars | 0
 02:10 IST | Claude Code | Drafted docs/blog.md (about Kiro, for the Blog bonus prize); the user publishes it. Hand-written. | 0
 02:15 IST | user | Published the blog on dev.to: https://dev.to/vividh_yadav_513c0c748778/i-asked-kiro-to-add-a-feature-to-my-hackathon-project-it-wrote-the-spec-ran-the-tasks-and-my-25n6 | 0
+02:18 IST | user | Posted on X for Social Blitz: https://x.com/VividhYadav/status/2128954390249918554 | 0
