@@ -9,6 +9,31 @@ const FACTOR_NAMES: Record<keyof ScoreFactors, string> = {
   runtime: 'Node runtime', tooling: 'CI and lockfile', stale: 'Time since last commit', archived: 'Archived',
 };
 
+function CopyBadgeButton({ repo }: { repo: string }) {
+  const [copied, setCopied] = useState(false);
+
+  function handleClick() {
+    const origin = window.location.origin;
+    const markdown = `[![Necromancer](${origin}/api/badge?repo=${repo})](${origin}/autopsy/${repo})`;
+    navigator.clipboard.writeText(markdown).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {
+      // silent — do not update state
+    });
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      className="mt-3 rounded-md border border-bone/30 px-4 py-2 text-sm font-semibold text-bone/80 hover:border-bone/60 hover:text-bone transition-colors"
+    >
+      {copied ? 'Copied!' : 'Copy badge'}
+    </button>
+  );
+}
+
 function Alive() {
   const word = "IT'S ALIVE!";
   return (
@@ -86,6 +111,7 @@ export function Certificate({ r }: { r: AutopsyResult }) {
           )}
         </div>
         <Seal />
+        {isRepo && <CopyBadgeButton repo={r.repo} />}
       </div>
     </section>
   );

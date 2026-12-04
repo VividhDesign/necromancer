@@ -6,8 +6,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REQ_HEADING = /^#{2,4}\s+Requirement\s+(\d+)\b/;
-const CRITERION = /^\s*(\d+)\.\s+\S/;
-const TASK = /^\s*- \[( |x|X|-)\]\*?\s+(\d+(?:\.\d+)*)\.?\s+\S/;
+const CRITERION = /^\s*(?:(\d+)\.)?(\d+)\.?\s+\S/; // "1. text" or "1.1 text"
+const TASK = /^\s*- \[( |x|X|-|~)\]\*?\s+(\d+(?:\.\d+)*)\.?\s+\S/;
 const LOOSE_TASK = /^\s*- \[[^\]]*\]/;
 const REFS = /_?Requirements?:\s*([0-9.,\s]+?)_?\s*$/;
 
@@ -23,7 +23,7 @@ export function parseRequirements(text) {
     if (/acceptance criteria/i.test(line)) { inCriteria = true; continue; }
     if (current && inCriteria) {
       const c = line.match(CRITERION);
-      if (c) ids.add(`${current}.${c[1]}`);
+      if (c && (!c[1] || c[1] === current)) ids.add(`${current}.${c[2]}`);
     }
   }
   return { reqs, ids };

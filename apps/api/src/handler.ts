@@ -1,5 +1,5 @@
 // B14 API: Lambda Function URL (payload v2). In LITE mode the same function also serves the SPA.
-import { autopsy, SourceError } from '@necro/core';
+import { autopsy, SourceError, renderBadge, fallbackBadge } from '@necro/core';
 import { buildWorld, buildWorldFromManifest, normalizeRepo } from '@necro/sources';
 import { serveStatic } from './static.js';
 
@@ -26,10 +26,15 @@ export const ERROR_COPY: Record<string, string> = {
   INTERNAL: 'Something broke on our side. Try again.',
 };
 const STATUS: Record<string, number> = { INVALID_INPUT: 400, NOT_FOUND: 404, NO_MANIFEST: 422, TOO_LARGE: 422, RATE_LIMITED: 429, UPSTREAM: 503, TIMEOUT: 504, INTERNAL: 500 };
-const ROUTES: Record<string, string> = { '/api/health': 'GET', '/api/autopsy': 'GET', '/api/autopsy-manifest': 'POST' };
+const ROUTES: Record<string, string> = { '/api/health': 'GET', '/api/autopsy': 'GET', '/api/badge': 'GET', '/api/autopsy-manifest': 'POST' };
 
 const json = (statusCode: number, body: unknown, cache: string, extra: Record<string, string> = {}): FnUrlResult => ({
   statusCode, headers: { 'Content-Type': 'application/json', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff', ...extra }, body: JSON.stringify(body),
+});
+const svgResult = (body: string, cache = 'no-store'): FnUrlResult => ({
+  statusCode: 200,
+  headers: { 'Content-Type': 'image/svg+xml', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff' },
+  body,
 });
 export function errorResult(code: string, retryAfter?: number): FnUrlResult {
   const c = STATUS[code] ? code : 'INTERNAL';
@@ -81,6 +86,20 @@ export async function handler(event: FnUrlEvent): Promise<FnUrlResult> {
       const now = new Date();
       const world = await buildWorld(r, { token: process.env.GITHUB_TOKEN, now }, stats);
       return json(200, autopsy(world, now), 'public, max-age=300, s-maxage=3600');
+    }
+    if (path === '/api/badge') {
+      const raw = queryParam(event, 'repo') ?? '';
+      const r = normalizeRepo(raw);
+      if (!r) return svgResult(fallbackBadge());
+      repo = r;
+      try {
+        const now = new Date();
+        const world = await buildWorld(r, { token: process.env.GITHUB_TOKEN, now }, stats);
+        const result = autopsy(world, now);
+        return svgResult(renderBadge(result), 'public, max-age=3600');
+      } catch {
+        return svgResult(fallbackBadge());
+      }
     }
     if (path === '/api/autopsy-manifest') {
       const rawBody = event.body ?? '';

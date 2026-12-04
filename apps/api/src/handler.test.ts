@@ -84,3 +84,42 @@ describe('api handler (B14)', () => {
     expect(JSON.parse(lines[0]!)).toMatchObject({ method: 'GET', path: '/api/autopsy', repo: 'acme/old-app', status: 200 });
   });
 });
+
+describe('GET /api/badge', () => {
+  it('6.1 valid repo returns SVG with correct headers', async () => {
+    vi.mocked(sources.buildWorld).mockResolvedValue(oldWorld());
+    const r = await handler(ev('GET', '/api/badge', { rawQueryString: 'repo=a/b' }));
+    expect(r.statusCode).toBe(200);
+    expect(r.headers['Content-Type']).toBe('image/svg+xml');
+    expect(r.headers['Cache-Control']).toBe('public, max-age=3600');
+    expect(r.body.startsWith('<svg')).toBe(true);
+  });
+
+  it('6.2 missing or invalid repo returns fallback badge (HTTP 200)', async () => {
+    const noRepo = await handler(ev('GET', '/api/badge'));
+    expect(noRepo.statusCode).toBe(200);
+    expect(noRepo.headers['Content-Type']).toBe('image/svg+xml');
+    expect(noRepo.body).toContain('unknown');
+
+    const invalid = await handler(ev('GET', '/api/badge', { rawQueryString: 'repo=../evil' }));
+    expect(invalid.statusCode).toBe(200);
+    expect(invalid.headers['Content-Type']).toBe('image/svg+xml');
+    expect(invalid.body).toContain('unknown');
+
+    expect(vi.mocked(sources.buildWorld)).not.toHaveBeenCalled();
+  });
+
+  it('6.3 SourceError from buildWorld returns fallback badge (HTTP 200)', async () => {
+    vi.mocked(sources.buildWorld).mockRejectedValueOnce(new SourceError('NOT_FOUND', 'github', 'x'));
+    const r = await handler(ev('GET', '/api/badge', { rawQueryString: 'repo=a/b' }));
+    expect(r.statusCode).toBe(200);
+    expect(r.headers['Content-Type']).toBe('image/svg+xml');
+    expect(r.body).toContain('unknown');
+  });
+
+  it('6.4 POST to /api/badge returns 405', async () => {
+    const r = await handler(ev('POST', '/api/badge'));
+    expect(r.statusCode).toBe(405);
+    expect(r.headers.Allow).toBe('GET');
+  });
+});

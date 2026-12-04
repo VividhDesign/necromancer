@@ -1,0 +1,435 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1. Create `packages/core/src/autopsy/badge.ts`; implement `xmlEscape(s: string): string` that replaces `&`, `<`, `>`, `\"`, `'` with `&amp;`, `&lt;`, `&gt;`, `&quot;`, `&#39;`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412492512
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412499934
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412564915
+      }
+    ],
+    "1.2. Define and export `BADGE_COLORS: Record<DeathLabel, string>` mapping `Alive → #4c1`, `Pale → #97ca00`, `Undead → #dfb317`, `Zombie → #fe7d37`, `Dead as a doornail → #e05d44`; also export `FALLBACK_COLOR = '#9f9f9f'`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412492572
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412504850
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412570045
+      }
+    ],
+    "2.1. Implement `renderBadge(result: AutopsyResult): string` in `badge.ts`: two-panel Shields.io flat SVG with `xmlns`, `role=\"img\"`, `<title>Necromancer: <label> <score></title>`, dark left panel (\"necromancer\"), coloured right panel using `BADGE_COLORS`, all dynamic text passed through `xmlEscape`, no external fonts, no I/O": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412492622
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412574749
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412925029
+      }
+    ],
+    "2.2. Implement `fallbackBadge(): string` that returns a badge with right-panel text \"unknown\" and colour `FALLBACK_COLOR`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412492672
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412577948
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412930519
+      }
+    ],
+    "2.3. Add `export * from './autopsy/badge.js'` to `packages/core/src/index.ts`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412492713
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412586615
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412933779
+      }
+    ],
+    "3.1. Create `packages/core/src/autopsy/badge.test.ts`; test that the SVG output for each of the five `DeathLabel` values contains \"necromancer\" in the left panel and the correct `<label> <score>` text in the right panel": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412492781
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412946141
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413041923
+      }
+    ],
+    "3.2. Test that the correct colour hex appears in the SVG for each of the five labels": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412492825
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412949442
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413046795
+      }
+    ],
+    "3.3. Test that `role=\"img\"` is present and that the `<title>` element contains `Necromancer: <label> <score>`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412492865
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412954613
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413052268
+      }
+    ],
+    "3.4. Test that `xmlEscape` converts each of `&`, `<`, `>`, `\"`, `'` to its XML character reference": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412492909
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412959849
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413057705
+      }
+    ],
+    "3.5. Test that `fallbackBadge` output contains \"unknown\" and `#9f9f9f`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412492954
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412971317
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413063741
+      }
+    ],
+    "4.1. Create `packages/core/src/autopsy/badge.pbt.test.ts`; import `params` from `testing/arbitraries.ts`; write the **Well-formed XML property**: for all `DeathLabel` × score `[0,100]` × arbitrary string combinations, `renderBadge` output starts with `<svg`, ends with `</svg>`, and contains no raw `&` outside XML character references": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493002
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413070087
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413140982
+      }
+    ],
+    "4.2. Write the **Determinism property**: for any `AutopsyResult` derived from `arbWorld` via `autopsy()`, two consecutive calls to `renderBadge` with the same argument return byte-identical strings": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493047
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413075751
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413147590
+      }
+    ],
+    "5.1. Add a `svgResult(body: string, cache?: string): FnUrlResult` helper in `apps/api/src/handler.ts` that sets `Content-Type: image/svg+xml` and the given `Cache-Control`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493089
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413156718
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413568018
+      }
+    ],
+    "5.2. Register `'/api/badge': 'GET'` in the `ROUTES` constant so non-GET methods receive a `405` response": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493138
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413464727
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413573012
+      }
+    ],
+    "5.3. Add the `/api/badge` branch in `route()`: call `normalizeRepo`; return `svgResult(fallbackBadge())` on failure; call `buildWorld → autopsy → renderBadge` and return `svgResult(result, 'public, max-age=3600')` on success; wrap the entire fetch+autopsy block in a try/catch that returns `svgResult(fallbackBadge())`; call the existing `log` helper": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493184
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413473214
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413579127
+      }
+    ],
+    "6.1. Add tests to `apps/api/src/handler.test.ts`: valid `repo` → HTTP 200, `Content-Type: image/svg+xml`, `Cache-Control: public, max-age=3600`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493231
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413597974
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413664262
+      }
+    ],
+    "6.2. Test that missing or invalid `repo` → HTTP 200 with fallback badge body containing \"unknown\"": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493300
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413606543
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413671872
+      }
+    ],
+    "6.3. Test that a `SourceError` from `buildWorld` → HTTP 200 with fallback badge body": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493346
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413612985
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413678416
+      }
+    ],
+    "6.4. Test that `POST /api/badge` → `405 Method Not Allowed`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493402
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413618367
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413684892
+      }
+    ],
+    "7.1. Add a `CopyBadgeButton` component (inline in `Certificate.tsx`) accepting `repo: string` that builds `[![Necromancer](${window.location.origin}/api/badge?repo=${repo})](${window.location.origin}/autopsy/${repo})` and calls `navigator.clipboard.writeText` on click": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493448
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413693253
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796414081521
+      }
+    ],
+    "7.2. Manage `copied` boolean state: set to `true` on successful clipboard write and schedule a 2-second `setTimeout` to reset to `false`; catch clipboard errors silently without updating state": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493504
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413698276
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796414087410
+      }
+    ],
+    "7.3. Render `{isRepo && <CopyBadgeButton repo={r.repo} />}` inside the bottom action row of `Certificate` so the button is absent for sandbox results": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493551
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413709376
+      },
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796414100857
+      }
+    ],
+    "8.1. Verify that `GET /api/badge?repo=moment/moment` returns a valid SVG in a browser and renders correctly in a GitHub README preview": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412493605
+      }
+    ],
+    "1. Implement `xmlEscape` and `BADGE_COLORS` in `packages/core/src/autopsy/badge.ts`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412570098
+      }
+    ],
+    "2. Implement `renderBadge` and `fallbackBadge`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796412933823
+      }
+    ],
+    "3. Unit tests for `renderBadge` and `fallbackBadge`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413063784
+      }
+    ],
+    "4. Property-based tests for `renderBadge`": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413147631
+      }
+    ],
+    "5. Add `GET /api/badge` route to the Lambda handler": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413579164
+      }
+    ],
+    "6. Unit tests for the badge route": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796413684933
+      }
+    ],
+    "7. Add \"Copy badge\" button to the `Certificate` component": [
+      {
+        "executionId": "a486ff08-79c8-4e9c-9ca9-1f0ac348fcf3",
+        "chatSessionId": "sess_590f08cb-c967-46ba-871f-365d4ebb4558",
+        "timestamp": 1796414100886
+      }
+    ]
+  }
+}
