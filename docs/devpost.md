@@ -6,6 +6,7 @@
 **Built with:** kiro, typescript, react, vite, tailwindcss, aws-lambda, aws-sam, fast-check, node.js
 **Try it:** https://6bg7wuhhwqhu5friajmvw7sapu0kdpze.lambda-url.us-east-1.on.aws
 **Repo:** https://github.com/VividhDesign/necromancer
+**Video:** https://youtu.be/sjpltVQNRT4
 
 ## Inspiration
 

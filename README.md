@@ -5,6 +5,8 @@
 Necromancer examines a dead JavaScript repo on GitHub, writes its death certificate, and then writes a **Kiro spec** that brings it back to life, one verified step at a time.
 
 - **Live:** https://6bg7wuhhwqhu5friajmvw7sapu0kdpze.lambda-url.us-east-1.on.aws
+
+**Demo video (2:35):** https://youtu.be/sjpltVQNRT4
 - **Category:** Resurrection, Kiroween 2026
 - **License:** MIT
 
