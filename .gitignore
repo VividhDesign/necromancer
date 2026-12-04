@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.cache/
+.aws-sam/
+coverage/
+.env*
+!.env.example
+*.pem
+*.key
+demo/out/
+demo/raw/
+.DS_Store

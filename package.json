@@ -1,0 +1,35 @@
+{
+  "name": "necromancer",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --exclude \"**/*.pbt.test.ts\"",
+    "test:pbt": "vitest run pbt.test",
+    "test:pbt:quick": "PBT_RUNS=50 vitest run pbt.test",
+    "build": "npm run build --workspace @necro/web",
+    "bundle:api": "node scripts/bundle.mjs api",
+    "bundle:cli": "node scripts/bundle.mjs cli",
+    "precompute": "npm run bundle:cli && node scripts/precompute-featured.mjs",
+    "dev:api": "node scripts/bundle.mjs local && node .cache/local.cjs",
+    "dev:web": "npm run dev --workspace @necro/web",
+    "deploy": "./scripts/deploy.sh",
+    "smoke": "./scripts/smoke.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "fast-check": "^4.11.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

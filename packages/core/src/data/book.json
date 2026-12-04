@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "name": "@babel/polyfill",
+      "kind": "deprecated",
+      "with": "core-js",
+      "guide": "Import core-js/stable."
+    },
+    {
+      "name": "babel-eslint",
+      "kind": "deprecated",
+      "with": "@babel/eslint-parser",
+      "guide": "Change `parser` in the ESLint config."
+    },
+    {
+      "name": "babel-preset-es2015",
+      "kind": "deprecated",
+      "with": "@babel/preset-env",
+      "guide": "Part of the Babel 6 to 7 move."
+    },
+    {
+      "name": "bower",
+      "kind": "legacy",
+      "with": null,
+      "guide": "Use npm."
+    },
+    {
+      "name": "circular-json",
+      "kind": "deprecated",
+      "with": "flatted",
+      "guide": "stringify/parse from flatted."
+    },
+    {
+      "name": "coffee-script",
+      "kind": "deprecated",
+      "with": "coffeescript",
+      "guide": "Renamed package."
+    },
+    {
+      "name": "crypto",
+      "kind": "deprecated",
+      "with": null,
+      "guide": "Built-in node:crypto."
+    },
+    {
+      "name": "enzyme",
+      "kind": "legacy",
+      "with": null,
+      "guide": "Consider Testing Library."
+    },
+    {
+      "name": "gulp-util",
+      "kind": "deprecated",
+      "with": null,
+      "guide": "Use the standalone helpers named in its deprecation notice."
+    },
+    {
+      "name": "istanbul",
+      "kind": "deprecated",
+      "with": "nyc",
+      "guide": "The registry notice points to nyc."
+    },
+    {
+      "name": "jade",
+      "kind": "deprecated",
+      "with": "pug",
+      "guide": "Renamed; syntax mostly the same."
+    },
+    {
+      "name": "left-pad",
+      "kind": "deprecated",
+      "with": null,
+      "guide": "String.prototype.padStart."
+    },
+    {
+      "name": "moment",
+      "kind": "legacy",
+      "with": null,
+      "guide": "Consider dayjs or date-fns for new code."
+    },
+    {
+      "name": "node-fetch",
+      "kind": "legacy",
+      "with": null,
+      "guide": "Node 18+ has built-in fetch."
+    },
+    {
+      "name": "node-pre-gyp",
+      "kind": "deprecated",
+      "with": "@mapbox/node-pre-gyp",
+      "guide": "The scoped package is maintained."
+    },
+    {
+      "name": "node-sass",
+      "kind": "deprecated",
+      "with": "sass",
+      "guide": "Dart Sass; replace / division with math.div."
+    },
+    {
+      "name": "node-uuid",
+      "kind": "deprecated",
+      "with": "uuid",
+      "guide": "import { v4 } from 'uuid'."
+    },
+    {
+      "name": "phantomjs-prebuilt",
+      "kind": "deprecated",
+      "with": "puppeteer",
+      "guide": "Headless Chrome instead of PhantomJS."
+    },
+    {
+      "name": "popper.js",
+      "kind": "deprecated",
+      "with": "@popperjs/core",
+      "guide": "v2 API: createPopper."
+    },
+    {
+      "name": "querystring",
+      "kind": "deprecated",
+      "with": null,
+      "guide": "Built-in node:querystring or URLSearchParams."
+    },
+    {
+      "name": "react-scripts",
+      "kind": "legacy",
+      "with": null,
+      "guide": "Consider Vite."
+    },
+    {
+      "name": "request",
+      "kind": "deprecated",
+      "with": null,
+      "guide": "Use built-in fetch (Node 18+); res.json() for JSON."
+    },
+    {
+      "name": "request-promise",
+      "kind": "deprecated",
+      "with": null,
+      "guide": "Use built-in fetch (Node 18+); res.json() for JSON."
+    },
+    {
+      "name": "request-promise-native",
+      "kind": "deprecated",
+      "with": null,
+      "guide": "Use built-in fetch (Node 18+); res.json() for JSON."
+    },
+    {
+      "name": "rollup-plugin-babel",
+      "kind": "deprecated",
+      "with": "@rollup/plugin-babel",
+      "guide": "Scoped plugin."
+    },
+    {
+      "name": "rollup-plugin-commonjs",
+      "kind": "deprecated",
+      "with": "@rollup/plugin-commonjs",
+      "guide": "Scoped plugin."
+    },
+    {
+      "name": "rollup-plugin-node-resolve",
+      "kind": "deprecated",
+      "with": "@rollup/plugin-node-resolve",
+      "guide": "Scoped plugin."
+    },
+    {
+      "name": "sourcemap-codec",
+      "kind": "deprecated",
+      "with": "@jridgewell/sourcemap-codec",
+      "guide": "Same API."
+    },
+    {
+      "name": "text-encoding",
+      "kind": "deprecated",
+      "with": null,
+      "guide": "Global TextEncoder / TextDecoder."
+    },
+    {
+      "name": "tslint",
+      "kind": "deprecated",
+      "with": "eslint",
+      "guide": "Add typescript-eslint; port tslint.json rules; delete tslint.json."
+    },
+    {
+      "name": "uglify-es",
+      "kind": "deprecated",
+      "with": "terser",
+      "guide": "Maintained fork, same API."
+    },
+    {
+      "name": "xmldom",
+      "kind": "deprecated",
+      "with": "@xmldom/xmldom",
+      "guide": "Moved to a scope."
+    }
+  ]
+}

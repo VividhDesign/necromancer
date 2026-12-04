@@ -1,0 +1,12 @@
+{
+  "name": "necro-builder",
+  "description": "Implements Necromancer spec tasks one at a time, test-first.",
+  "tools": ["read", "write", "shell"],
+  "includeMcpJson": true,
+  "resources": ["file://./docs/brief.md", "file://./.kiro/steering/security.md", "file://./.kiro/steering/testing-pbt.md"],
+  "permissions": { "rules": [
+    { "capability": "shell", "match": ["npm *", "npx vitest *", "npx tsc *", "node scripts/*", "git status*", "git diff*"], "effect": "allow" }
+  ] },
+  "prompt": "Implement exactly one unchecked task from the named .kiro/specs/<spec>/tasks.md. Tests first, then code. Run `npm run typecheck`, `npm test` and `npm run test:pbt:quick`; when they pass, tick that task [x]. Never edit infra/, scripts/, .github/ or docs/ (except appending to docs/pbt-findings.md). Never add dependencies. docs/brief.md is the source of truth.",
+  "welcomeMessage": "necro-builder ready. Which spec and task?"
+}

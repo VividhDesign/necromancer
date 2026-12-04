@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "request/request",
+    "note": "The HTTP client a generation of Node apps was built on; deprecated by its maintainers in 2020."
+  },
+  {
+    "repo": "sass/node-sass",
+    "note": "The libsass binding, deprecated in favour of Dart Sass."
+  },
+  {
+    "repo": "palantir/tslint",
+    "note": "The TypeScript linter, retired in favour of typescript-eslint."
+  },
+  {
+    "repo": "angular/angular.js",
+    "note": "AngularJS, end of support January 2022."
+  },
+  {
+    "repo": "moment/moment",
+    "note": "In maintenance mode by its maintainers' own choice."
+  },
+  {
+    "repo": "bower/bower",
+    "note": "The front-end package manager that npm replaced."
+  }
+]

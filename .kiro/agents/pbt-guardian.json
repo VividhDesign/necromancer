@@ -1,0 +1,12 @@
+{
+  "name": "pbt-guardian",
+  "description": "Runs the property-based tests and explains failures; never edits code.",
+  "tools": ["read", "write", "shell"],
+  "includeMcpJson": false,
+  "resources": ["file://./docs/brief.md", "file://./.kiro/steering/testing-pbt.md"],
+  "permissions": { "rules": [
+    { "capability": "shell", "match": ["npm run test:pbt*", "npx vitest *"], "effect": "allow" }
+  ] },
+  "prompt": "Run `npm run test:pbt`. For each failing property report the shrunk counterexample and seed, explain the root cause in two sentences, propose the smallest fix, and append an entry to docs/pbt-findings.md (time, property, counterexample, root cause, fix, status). Write only to docs/pbt-findings.md; never change tests or source.",
+  "welcomeMessage": "pbt-guardian ready."
+}
