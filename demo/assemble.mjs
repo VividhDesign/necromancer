@@ -31,10 +31,15 @@ const total = dur(voice);
 const silences = starts.map((s, i) => ({ s, e: ends[i] ?? total }));
 const lead = silences[0] && silences[0].s < 0.05 ? Math.max(0, silences[0].e - 0.3) : 0; // drop dead air before the first word
 const inner = silences.filter((g) => g.s > lead + 0.5 && g.e < total - 0.3);
-if (inner.length < PARTS - 1) {
+if (inner.length < PARTS - 1 && !existsSync(voice.replace(/\.[^.]+$/, '.cuts.json'))) {
   throw new Error(`found ${inner.length} pauses, need ${PARTS - 1}. Leave about 2 seconds of silence between parts.`);
 }
-const cuts = [...inner].sort((a, b) => (b.e - b.s) - (a.e - a.s)).slice(0, PARTS - 1).sort((a, b) => a.s - b.s);
+// <voice>.cuts.json (optional): hand-set part boundaries for a voice whose pauses are too short to find,
+// {"cuts": [5 seconds], "closing": second where "Necromancer. Every repo dies..." starts}
+const cutsFile = voice.replace(/\.[^.]+$/, '.cuts.json');
+const given = existsSync(cutsFile) ? JSON.parse(readFileSync(cutsFile, 'utf8')) : null;
+const cuts = given ? given.cuts.map((t) => ({ s: t, e: t }))
+  : [...inner].sort((a, b) => (b.e - b.s) - (a.e - a.s)).slice(0, PARTS - 1).sort((a, b) => a.s - b.s);
 const bounds = [lead, ...cuts.map((g) => (g.s + g.e) / 2), total];
 const parts = bounds.slice(1).map((b, i) => b - bounds[i]);
 console.log('voice parts (s):', parts.map((p) => p.toFixed(1)).join(' | '), '  total', (total - lead).toFixed(1));
@@ -46,7 +51,7 @@ const still = (png, seconds, out) => {
 };
 // fit a recorded clip (minus its white first frames) to `d` seconds.
 // keepEnd: the clip's payoff is its last frames (a certificate appearing), so any leftover is cut from the start
-const SKIP = 0.7, MAX_SPEED = 1.6, XF = 0.4;
+const SKIP = 1.8, MAX_SPEED = 1.6, XF = 0.4;
 const fit = (name, d, out, { keepEnd = false, maxSpeed = MAX_SPEED } = {}) => {
   let src = TMP + name + '.mp4';
   const mp4 = RAW + name + '.mp4'; // a ready-made recording: no white first frames to skip
@@ -86,7 +91,7 @@ const fit = (name, d, out, { keepEnd = false, maxSpeed = MAX_SPEED } = {}) => {
 
 // part 6: Kiro (or the sandbox) for its first sentences, then the end card for "Necromancer. Every repo dies. Some come back."
 const kiro = existsSync(RAW + 'kiro.mp4');
-const endPart = Math.min(4.5, parts[5] * 0.45);
+const endPart = given?.closing ? total - given.closing : Math.min(4.5, parts[5] * 0.45);
 const pics = [
   still(OUT + 'title.png', parts[0], TMP + 'p1.mp4'),
   fit('home', parts[1], TMP + 'p2.mp4', { keepEnd: true }),
