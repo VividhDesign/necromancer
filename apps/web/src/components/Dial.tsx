@@ -7,10 +7,12 @@ const C = 2 * Math.PI * R;
 
 /** Death score dial: 0 = alive, 100 = dead. The ring fills with death. */
 export function Dial({ score, label, caption = 'Death score' }: { score: number; label: DeathLabel; caption?: string }) {
-  const [shown, setShown] = useState(0);
+  const [shown, setShown] = useState(() =>
+    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches ? score : 0);
   useEffect(() => {
-    const id = requestAnimationFrame(() => setShown(score));
-    return () => cancelAnimationFrame(id);
+    // a timer, not requestAnimationFrame: rAF never fires in headless or throttled renderers, which left the ring empty
+    const id = setTimeout(() => setShown(score), 30);
+    return () => clearTimeout(id);
   }, [score]);
   const color = LABEL_STROKE[label];
   return (
