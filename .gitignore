@@ -10,3 +10,4 @@ coverage/
 demo/out/
 demo/raw/
 .DS_Store
+.claude/
