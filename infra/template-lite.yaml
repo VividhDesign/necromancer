@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Necromancer LITE - one Lambda Function URL serves the SPA and /api/* (used while CloudFront needs account verification)
+
+Parameters:
+  GitHubToken: { Type: String, NoEcho: true, Default: '', Description: Optional read-only GitHub token. Never committed. }
+  GitSha: { Type: String, Default: dev }
+  SiteUrl: { Type: String, Default: '', Description: 'The Function URL (second deploy pass)' }
+
+Conditions:
+  HasToken: !Not [!Equals [!Ref GitHubToken, '']]
+
+Resources:
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs26.x            # if the deploy rejects it, use nodejs24.x and log it
+      Architectures: [arm64]
+      Handler: index.handler
+      CodeUri: ../apps/api/dist
+      MemorySize: 1024
+      Timeout: 30
+      Environment:
+        Variables:
+          GITHUB_TOKEN: !If [HasToken, !Ref GitHubToken, !Ref AWS::NoValue]
+          GIT_SHA: !Ref GitSha
+          SITE_URL: !Ref SiteUrl
+          SERVE_STATIC: '1'
+          NODE_OPTIONS: --enable-source-maps
+      FunctionUrlConfig:
+        AuthType: NONE
+
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ApiFunction}
+      RetentionInDays: 7
+
+  ApiInvokeViaUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref ApiFunction
+      Principal: '*'
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  SiteUrl: { Value: !Join ['', ['https://', !Select [2, !Split ['/', !GetAtt ApiFunctionUrl.FunctionUrl]]]] }
+  FunctionUrl: { Value: !GetAtt ApiFunctionUrl.FunctionUrl }

@@ -7,7 +7,8 @@ export interface FnUrlEvent {
   isBase64Encoded?: boolean;
   requestContext: { http: { method: string } };
 }
-export interface FnUrlResult { statusCode: number; headers: Record<string, string>; body: string }
+import { serveStatic } from './static.js';
+export interface FnUrlResult { statusCode: number; headers: Record<string, string>; body: string; isBase64Encoded?: boolean }
 
 export async function handler(event: FnUrlEvent): Promise<FnUrlResult> {
   const method = event.requestContext.http.method;
@@ -17,6 +18,9 @@ export async function handler(event: FnUrlEvent): Promise<FnUrlResult> {
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
       body: JSON.stringify({ ok: true, version: process.env.GIT_SHA ?? 'dev', time: new Date().toISOString() }),
     };
+  }
+  if (process.env.SERVE_STATIC === '1' && !event.rawPath.startsWith('/api/') && (method === 'GET' || method === 'HEAD')) {
+    return serveStatic(event.rawPath);
   }
   return {
     statusCode: 404,
