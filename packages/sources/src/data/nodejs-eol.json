@@ -17,7 +17,7 @@
   },
   {
     "cycle": "24",
-    "codename": null,
+    "codename": "krypton",
     "releaseDate": "2025-05-06",
     "lts": "2025-10-28",
     "eol": "2028-04-30",
@@ -33,7 +33,7 @@
   },
   {
     "cycle": "22",
-    "codename": null,
+    "codename": "jod",
     "releaseDate": "2024-04-24",
     "lts": "2024-10-29",
     "eol": "2027-04-30",
@@ -49,7 +49,7 @@
   },
   {
     "cycle": "20",
-    "codename": null,
+    "codename": "iron",
     "releaseDate": "2023-04-18",
     "lts": "2023-10-24",
     "eol": "2026-04-30",
@@ -65,7 +65,7 @@
   },
   {
     "cycle": "18",
-    "codename": null,
+    "codename": "hydrogen",
     "releaseDate": "2022-04-19",
     "lts": "2022-10-25",
     "eol": "2025-04-30",
@@ -81,7 +81,7 @@
   },
   {
     "cycle": "16",
-    "codename": null,
+    "codename": "gallium",
     "releaseDate": "2021-04-20",
     "lts": "2021-10-26",
     "eol": "2023-09-11",
@@ -97,7 +97,7 @@
   },
   {
     "cycle": "14",
-    "codename": null,
+    "codename": "fermium",
     "releaseDate": "2020-04-21",
     "lts": "2020-10-27",
     "eol": "2023-04-30",
@@ -113,7 +113,7 @@
   },
   {
     "cycle": "12",
-    "codename": null,
+    "codename": "erbium",
     "releaseDate": "2019-04-23",
     "lts": "2019-10-21",
     "eol": "2022-04-30",
@@ -129,7 +129,7 @@
   },
   {
     "cycle": "10",
-    "codename": null,
+    "codename": "dubnium",
     "releaseDate": "2018-04-24",
     "lts": "2018-10-30",
     "eol": "2021-04-30",
@@ -145,7 +145,7 @@
   },
   {
     "cycle": "8",
-    "codename": null,
+    "codename": "carbon",
     "releaseDate": "2017-05-30",
     "lts": "2017-10-31",
     "eol": "2019-12-31",
@@ -161,7 +161,7 @@
   },
   {
     "cycle": "6",
-    "codename": null,
+    "codename": "boron",
     "releaseDate": "2016-04-26",
     "lts": "2016-10-18",
     "eol": "2019-04-30",
@@ -177,7 +177,7 @@
   },
   {
     "cycle": "4",
-    "codename": null,
+    "codename": "argon",
     "releaseDate": "2015-09-09",
     "lts": "2015-10-01",
     "eol": "2018-04-30",
