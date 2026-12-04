@@ -25,3 +25,4 @@
 01:45 IST | Claude Code | Built the final video from the user's voice (161.8 s). Its pauses were too short to find, so the parts were set by hand from a local whisper.cpp transcript (demo/raw/voice-edit.cuts.json). Cut the read-aloud "A,", the Variant B line and "Then for both". Skipped 1.8 s of white load frames per clip. Final: 2:35, 1080p30, voice in sync with each part. | 0
 02:08 IST | user | Uploaded the video to YouTube (public) and submitted Necromancer on Devpost: https://devpost.com/software/necromancer-yz8ars | 0
 02:10 IST | Claude Code | Drafted docs/blog.md (about Kiro, for the Blog bonus prize); the user publishes it. Hand-written. | 0
+02:15 IST | user | Published the blog on dev.to: https://dev.to/vividh_yadav_513c0c748778/i-asked-kiro-to-add-a-feature-to-my-hackathon-project-it-wrote-the-spec-ran-the-tasks-and-my-25n6 | 0
