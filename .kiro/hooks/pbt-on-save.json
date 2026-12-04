@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "pbt-on-save",
+      "trigger": "PostFileSave",
+      "description": "Run quick PBT suite when a core source file is saved",
+      "matcher": "packages/core/src/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npm run test:pbt:quick",
+        "timeout": 120
+      },
+      "enabled": true
+    }
+  ]
+}
